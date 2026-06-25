@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Homework 40</title>
+</head>
+<body>
+
+<h1>Текущий пользователь</h1>
+
+{% if current_user %}
+    <p>ID: {{ current_user.id }}</p>
+    <p>Имя: {{ current_user.username }}</p>
+    <p>Email: {{ current_user.email }}</p>
+
+    <h2>Группы</h2>
+
+    <ul>
+        {% for group in current_user.groups %}
+            <li>{{ group.name }}</li>
+        {% empty %}
+            <li>Нет групп</li>
+        {% endfor %}
+    </ul>
+
+{% else %}
+    <p>Пользователь не авторизован</p>
+{% endif %}
+
+</body>
+</html>
